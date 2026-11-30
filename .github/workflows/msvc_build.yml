@@ -22,6 +22,7 @@ jobs:
           cl /EHsc /O2 /DNDEBUG lr2/11.cxx
           cl /EHsc /O2 /DNDEBUG lr2/12.cxx
           cl /EHsc /O2 /DNDEBUG lr2/13.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/all.cxx
       - run: |
           ./1.exe
           echo 0 | ./2.exe
@@ -36,6 +37,7 @@ jobs:
           ./11.exe
           ./12.exe
           ./13.exe
+          echo 1 3 | ./lr2/all
       - uses: actions/upload-artifact@v4
         with:
           path: "*.exe"

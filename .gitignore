@@ -2,3 +2,4 @@ lr2/*
 !lr2/*.cxx
 
 .vscode/
+artifact/

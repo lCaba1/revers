@@ -1,0 +1,41 @@
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - run: |
+          cl /EHsc /O2 /DNDEBUG lr2/1.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/2.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/3.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/4.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/5.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/6.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/7.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/8.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/9.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/10.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/11.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/12.cxx
+          cl /EHsc /O2 /DNDEBUG lr2/13.cxx
+      - run: |
+          ./1.exe
+          echo 0 | ./2.exe
+          echo 0 | ./3.exe
+          ./4.exe
+          ./5.exe
+          ./6.exe
+          ./7.exe
+          ./8.exe
+          ./9.exe
+          ./10.exe
+          ./11.exe
+          ./12.exe
+          ./13.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          path: "*.exe"

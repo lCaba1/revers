@@ -1,27 +1,29 @@
+// ЛР2, вариант 10: объект в динамической памяти
 #include <iostream>
 
-class c {
+// ==== BEGIN VARIANT 10 ====
+class HeapObj {
 public:
-    volatile int p = 10;
-    volatile int m() volatile { return this->p; }
+    int value;
 
-    c() {
-        std::cout << this->p << ' ';
-    }
-    ~c() {
-        std::cout << this->p << '\n';
-    }
+    __declspec(noinline) HeapObj() : value(0) { std::cout << "VARIANT 10: constructor\n"; }
+    __declspec(noinline) ~HeapObj() { std::cout << "VARIANT 10: destructor\n"; }
+    __declspec(noinline) void setValue(int v) { value = v; }
+    __declspec(noinline) int getValue() const { return value; }
 };
 
-int main() {
-    volatile int (c::* volatile M)() volatile = &c::m;
-
-    volatile c* volatile o = new volatile c();
-    volatile int p = o->p;
-    volatile int m = (o->*M)();
-    std::cout << p << ' ' << m << '\n';
+__declspec(noinline) void runVariant10() {
+    std::cout << "VARIANT 10\n";
+    HeapObj* p = new HeapObj();
+    p->setValue(9);
+    volatile int viaProperty = p->value;
+    volatile int viaMethod = p->getValue();
+    delete p;
+    std::cout << "VARIANT 10: " << viaProperty << " " << viaMethod << "\n";
 }
+// ==== END VARIANT 10 ====
 
-/*
-
-*/
+int main() {
+    runVariant10();
+    return 0;
+}

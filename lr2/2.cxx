@@ -1,74 +1,41 @@
+// ЛР2, вариант 2: тернарный оператор и if / else if / else
 #include <iostream>
 
-int main() {
-    volatile int n;
+// ==== BEGIN VARIANT 2 ====
+__declspec(noinline) void runVariant2() {
+    std::cout << "VARIANT 2\n";
 
-    n = 0;
-    n != 0 ? n += 1 : n += 2;
-    std::cout << n << ' ';
+    // 1) тернарный оператор
+    volatile int n = -5;
+    volatile int t = (n >= 0) ? n + 100 : n - 100;
+    std::cout << "VARIANT 2: ternary done, t = " << t << "\n";
 
-    n = 0;
-    if (n < 0) {
-        n += 1;
-    } else if (n == 0) {
-        n += 2;
-    } else {
-        n += 3;
+    // 2) if / else if / else (в каждой ветке своя переменная)
+    volatile int score = 62;
+    volatile int level = 7;
+    volatile int resIf = 0;
+    volatile int resElseIf1 = 0;
+    volatile int resElseIf2 = 0;
+    volatile int resElse = 0;
+
+    if (score > 90 && level > 5) {
+        resIf = 1;
     }
-    std::cout << n << '\n';
+    else if (score > 60 && level > 5) {
+        resElseIf1 = 2;
+    }
+    else if (score > 30) {
+        resElseIf2 = 3;
+    }
+    else {
+        resElse = 4;
+    }
+    std::cout << "VARIANT 2: if chain done: "
+        << resIf << resElseIf1 << resElseIf2 << resElse << "\n";
 }
+// ==== END VARIANT 2 ====
 
-/*
-# License: MSVC Proprietary
-# The use of this compiler is only permitted for internal evaluation purposes and is otherwise governed by the MSVC License Agreement.
-# See https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/
-n$ = 48
-main    PROC                                            ; COMDAT
-$LN12:
-        sub     rsp, 40                             ; 00000028H
-        mov     DWORD PTR n$[rsp], 0
-        mov     eax, DWORD PTR n$[rsp]
-        test    eax, eax
-        mov     eax, DWORD PTR n$[rsp]
-        je      SHORT $LN7@main
-        inc     eax
-        jmp     SHORT $LN9@main
-$LN7@main:
-        add     eax, 2
-$LN9@main:
-        mov     DWORD PTR n$[rsp], eax
-        mov     eax, DWORD PTR n$[rsp]
-        mov     edx, DWORD PTR n$[rsp]
-        mov     rcx, QWORD PTR __imp_std::basic_ostream<char,std::char_traits<char> > std::cout
-        call    QWORD PTR __imp_std::basic_ostream<char,std::char_traits<char> > & std::basic_ostream<char,std::char_traits<char> >::operator<<(int)
-        mov     rcx, rax
-        mov     dl, 32                                    ; 00000020H
-        call    std::basic_ostream<char,std::char_traits<char> > & std::operator<<<std::char_traits<char> >(std::basic_ostream<char,std::char_traits<char> > &,char) ; std::operator<<<std::char_traits<char> >
-        mov     DWORD PTR n$[rsp], 0
-        mov     eax, DWORD PTR n$[rsp]
-        test    eax, eax
-        mov     eax, DWORD PTR n$[rsp]
-        jns     SHORT $LN2@main
-        inc     eax
-        jmp     SHORT $LN10@main
-$LN2@main:
-        test    eax, eax
-        mov     eax, DWORD PTR n$[rsp]
-        jne     SHORT $LN4@main
-        add     eax, 2
-        jmp     SHORT $LN10@main
-$LN4@main:
-        add     eax, 3
-$LN10@main:
-        mov     DWORD PTR n$[rsp], eax
-        mov     edx, DWORD PTR n$[rsp]
-        mov     rcx, QWORD PTR __imp_std::basic_ostream<char,std::char_traits<char> > std::cout
-        call    QWORD PTR __imp_std::basic_ostream<char,std::char_traits<char> > & std::basic_ostream<char,std::char_traits<char> >::operator<<(int)
-        mov     rcx, rax
-        mov     dl, 10
-        call    std::basic_ostream<char,std::char_traits<char> > & std::operator<<<std::char_traits<char> >(std::basic_ostream<char,std::char_traits<char> > &,char) ; std::operator<<<std::char_traits<char> >
-        xor     eax, eax
-        add     rsp, 40                             ; 00000028H
-        ret     0
-main    ENDP
-*/
+int main() {
+    runVariant2();
+    return 0;
+}

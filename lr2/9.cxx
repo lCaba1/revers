@@ -2,12 +2,27 @@
 
 class c {
 public:
-    char p = 'p';
-    char m() { return 'm'; }
+    volatile int p = 9;
+    volatile int m() volatile { return this->p; }
+
+    c() {
+        std::cout << this->p << ' ';
+    }
+    ~c() {
+        std::cout << this->p << '\n';
+    }
 };
 
-c o;
+volatile c o;
 
 int main() {
-    std::cout << o.p << ' ' << o.m() << '\n';
+    volatile int (c::* volatile M)() volatile = &c::m;
+
+    volatile int p = o.p;
+    volatile int m = (o.*M)();
+    std::cout << p << ' ' << m << '\n';
 }
+
+/*
+
+*/
